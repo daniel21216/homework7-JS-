@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вывод массива в виде списка</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:nth-child(2) {
+            background-color: #2196F3;
+        }
+        button:nth-child(2):hover {
+            background-color: #0b7dda;
+        }
+        button:nth-child(3) {
+            background-color: #FF9800;
+        }
+        button:nth-child(3):hover {
+            background-color: #e68900;
+        }
+        #output {
+            margin-top: 20px;
+        }
+        ul {
+            background-color: #f9f9f9;
+            padding: 20px 40px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+            list-style-position: inside;
+        }
+        li {
+            padding: 8px 0;
+            color: #333;
+            font-size: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        .array-info {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Вывод массива в виде списка</h1>
+        
+        <div class="buttons">
+            <button onclick="showList(cities)">Показать города</button>
+            <button onclick="showList(mixed)">Показать смешанный массив</button>
+            <button onclick="showList(fruits)">Показать фрукты</button>
+        </div>
+        
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Примеры массивов
+        const cities = ['hello', 'world', 'Kiev', 'Kharkiv', 'Odessa', 'Lviv'];
+        const mixed = ['1', '2', '3', 'sea', 'user', 23];
+        const fruits = ['Яблоко', 'Банан', 'Апельсин', 'Груша', 'Киви'];
+
+        // Функция для вывода массива в виде списка
+        function renderList(array) {
+            // Используем map для формирования элементов списка
+            const listItems = array.map(item => `<li>${item}</li>`).join('');
+            
+            // Формируем HTML с использованием шаблонных строк
+            const listHTML = `
+                <div class="array-info">
+                    Массив: [${array.map(item => typeof item === 'string' ? `'${item}'` : item).join(', ')}]
+                </div>
+                <ul>
+                    ${listItems}
+                </ul>
+            `;
+            
+            // Выводим на страницу
+            document.getElementById('output').innerHTML = listHTML;
+        }
+
+        // Функция-обертка для демонстрации
+        function showList(array) {
+            renderList(array);
+            console.log('Выведен массив:', array);
+        }
+
+        // Автоматически показываем первый список при загрузке
+        renderList(cities);
+    </script>
+</body>
+</html>
